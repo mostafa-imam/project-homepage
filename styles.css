@@ -110,7 +110,7 @@ p {
     font-family: robotoregular, system-ui, serif;
 }
 
-/* --------- base styles --------- */
+/* --------- phones --------- */
 
 /* overall page layout */
 .wrapper {
@@ -142,6 +142,7 @@ p {
 }
 
 /* social icons */
+
 .social-icon {
     width: 30px;
     height: auto;
@@ -194,12 +195,16 @@ main>h2 {
 .card-container {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card-container:hover {
+    transform: scale(1.02);
 }
 
 .card-img {
     width: 100%;
-    height: 400px;
+    height: 300px;
     object-fit: cover;
 }
 
@@ -215,7 +220,6 @@ main>h2 {
     margin-top: var(--fs-1);
 }
 
-/* --------- phones --------- */
 .about-me>h2 {
     font-size: var(--fs-4);
     margin-top: var(--fs-3);
@@ -225,10 +229,13 @@ main>h2 {
     text-align: left;
 }
 
+.header-socials-container {
+    justify-content: right;
+}
+
 .socials-container {
     margin-top: var(--fs-2);
     display: flex;
-    justify-content: center;
     align-items: center;
     gap: var(--fs-1);
 }
@@ -236,6 +243,8 @@ main>h2 {
 .header-card-container {
     display: grid;
     grid-template-areas: "stack";
+    width: min(100%, 300px);
+    margin: 0 auto;
 }
 
 .header-card-img {
@@ -243,7 +252,7 @@ main>h2 {
     align-self: center;
     justify-self: center;
     box-shadow: 0px 0px 10px 0px rgb(57, 56, 56);
-    width: min(100%, 300px);
+    width: 100%;
     height: auto;
 }
 
@@ -262,12 +271,12 @@ main>h2 {
     text-align: center;
     margin-top: calc(var(--fs-5)*2);
     background-color: var(--clr-3);
-    padding: var(--fs-1);
-    color: white;
+    color: black;
 }
 
 .contact-container {
     margin-bottom: var(--fs-5);
+    padding: var(--fs-1);
 }
 
 .contact-container>p {
@@ -275,11 +284,86 @@ main>h2 {
     margin-bottom: var(--fs-1);
 }
 
-.footer-img {
-    margin-bottom: var(--fs-2);
+.contact-container>h2 {
+    text-align: left;
+    font-size: var(--fs-3);
+}
+
+.phone-container,
+.email-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.phone-container>svg,
+.email-container>svg {
+    width: 30px;
+    height: auto;
 }
 
 /* --------- tables --------- */
+@media (min-width: 570px) {
+    .page-footer {
+        flex-direction: row;
+        padding: var(--fs-2);
+        justify-content: space-between;
+        gap: var(--fs-1);
+    }
+
+    .contact-container {
+        width: 50%;
+        padding: 0;
+    }
+
+    .footer-img {
+        width: 40%;
+        height: 400px;
+        object-fit: cover;
+    }
+}
+
+@media (min-width: 768px) {
+    .wrapper {
+        grid-template-columns: minmax(var(--fs-4), 1fr) minmax(auto, 1000px) minmax(var(--fs-4), 1fr);
+    }
+
+    .about-me {
+        padding: var(--fs-2);
+        box-shadow: 0px 0px 5px 1px rgb(193, 193, 193);
+        background-color: white;
+    }
+
+    .about-me>h2 {
+        margin-top: calc(var(--fs-5)*2);
+    }
+
+    .page-header {
+        margin-top: calc(var(--fs-5)*2);
+    }
+
+    .header-card-img {
+        width: 100%;
+    }
+
+    .header-card-container {
+        transform: scale(1.1);
+        transform-origin: bottom right;
+        margin-right: var(--fs-1);
+        float: left;
+    }
+
+    .header-card-container>h2 {
+        font-size: calc(var(--fs-1) + 5vw);
+        position: absolute;
+        top: 0px;
+        right: -150px;
+    }
+
+    .wrapper::before {
+        transform: skewY(-10deg) translateY(-40%);
+    }
+}
 
 /* --------- desktops --------- */
 
@@ -291,5 +375,71 @@ main>h2 {
         --fs-4: 4.236rem;
         --fs-5: 6.854rem;
         --fs-small: 0.618rem;
+    }
+
+    .page-header {
+        display: flex;
+        margin-top: var(--fs-5);
+        margin-bottom: calc(var(--fs-5) + var(--fs-3));
+    }
+
+    .header-card-container>h2 {
+        position: static;
+        font-size: var(--fs-4);
+        justify-self: center;
+        align-self: start;
+        z-index: 1;
+    }
+
+    .header-card-container {
+        transform: none;
+        transform-origin: revert;
+        margin-right: 0;
+        float: none;
+    }
+
+    .page-header>* {
+        width: 50%;
+    }
+
+    .wrapper::before {
+        transform: skewY(-10deg) translateY(-20%);
+    }
+
+    .about-me>h2 {
+        margin-top: var(--fs-2);
+    }
+
+    .header-card-img {
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.1);
+        transform-origin: right;
+    }
+
+    .about-me>h2 {
+        text-align: left;
+        font-size: var(--fs-3);
+    }
+
+    main>h2 {
+        text-align: left;
+        font-size: var(--fs-3);
+    }
+
+    .page-footer {
+        display: grid;
+        grid-template-columns: minmax(var(--fs-2), 1fr) minmax(auto, 500px) minmax(auto, 500px) minmax(var(--fs-2), 1fr);
+    }
+
+    .contact-container {
+        grid-column: 2/3;
+        width: 100%;
+    }
+
+    .footer-img {
+        grid-column: 3/4;
+        width: 100%;
+        height: 400px;
     }
 }
